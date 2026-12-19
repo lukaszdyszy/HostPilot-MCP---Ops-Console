@@ -1,0 +1,40 @@
+name: CI backend
+
+on:
+  push:
+    paths: ["backend/**", ".github/workflows/ci-backend.yml"]
+  pull_request:
+    paths: ["backend/**", ".github/workflows/ci-backend.yml"]
+
+defaults:
+  run:
+    working-directory: backend
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: hostpilot
+          POSTGRES_USER: hostpilot
+          POSTGRES_PASSWORD: ci-only-password
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U hostpilot" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      APP_ENV: test
+      DATABASE_URL: postgresql://hostpilot:ci-only-password@localhost:5432/hostpilot?serverVersion=17&charset=utf8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.5"
+          extensions: pdo_pgsql, intl
+          tools: composer:v2
+      - run: composer install --no-interaction --prefer-dist
+      - run: php bin/console doctrine:database:create --if-not-exists
+      - run: php bin/console doctrine:migrations:migrate --no-interaction
+      - run: vendor/bin/phpstan analyse --no-progress
+      - run: vendor/bin/phpunit

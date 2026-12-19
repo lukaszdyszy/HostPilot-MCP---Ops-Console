@@ -1,0 +1,22 @@
+/.env
+/.env.local
+.env.*.local
+.idea/
+.vscode/
+
+# backend
+/backend/vendor/
+/backend/var/
+/backend/.phpunit.cache/
+
+# mcp-server
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# frontend
+/frontend/node_modules/
+/frontend/dist/
