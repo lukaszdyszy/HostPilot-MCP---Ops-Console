@@ -1,0 +1,8 @@
+Uwierzytelnianie serwisu MCP: dedykowany token serwisowy w nagłówku X-MCP-Service-Token.
+
+Przekazywanie kontekstu użytkownika / operatora: w każdym wywołaniu narzędzia MCP przekazuje kontekst wywołującego (np. X-Actor-User-Id lub podpisany token sesji/kontekstu operatora), aby Symfony mogło zweryfikować:
+ - czy użytkownik istnieje i jest aktywny (users.is_active),
+ - jaką ma rolę globalną (viewer, support_agent, admin),
+ - jaki ma access_scope na danym client_account_id (read_only, operations, full_admin).
+
+Idempotencja przy zapisach: nagłówek Idempotency-Key (UUID v4) przy operacjach tworzących zadania lub wnioski o akceptację, aby ponowienie wywołania przez agenta po timeoucie nie dublowało async_jobs ani pending_approvals.

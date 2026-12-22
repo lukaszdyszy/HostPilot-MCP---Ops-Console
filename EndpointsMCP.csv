@@ -1,0 +1,7 @@
+Endpoint (wewnętrzny),Metoda,Odpowiadające narzędzie MCP,Przeznaczenie
+/api/internal/mcp/services,GET,list_client_services,Lista usług klienta z uwzględnieniem uprawnień
+/api/internal/mcp/services/{serviceId}/diagnostics,GET,get_service_diagnostics,"Diagnostyka usługi (SSL, PHP, ostatnie joby)"
+/api/internal/mcp/audit-events,GET,list_recent_audit_events,Historia zdarzeń i decyzji bezpieczeństwa
+/api/internal/mcp/services/{serviceId}/audits,POST,schedule_health_audit,Walidacja i zakolejkowanie audytu (async_jobs)
+/api/internal/mcp/services/{serviceId}/backups,POST,create_backup_snapshot,Walidacja limitów/uprawnień i utworzenie joba backupu
+/api/internal/mcp/services/{serviceId}/maintenance-requests,POST,request_maintenance_window,Utworzenie wpisu pending_approvals (human-in-the-loop)

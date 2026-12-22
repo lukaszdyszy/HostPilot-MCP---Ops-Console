@@ -17,6 +17,6 @@ backendem w PHP/Symfony, bazą PostgreSQL oraz panelem administracyjnym w React 
 - **Frontend (React + TypeScript):** brak `any` bez uzasadnienia, wyraźne rozdzielenie stanów ładowania, błędów oraz akceptacji akcji (`pending_approvals`).
 
 ## Czego unikać
-- Nie dodawaj nowych zależności zewnętrznych bez uzasadnienia i sprawdzenia ich utrzymania.
 - Nie omijaj warstw autoryzacji ani walidacji „na skróty” w testach lub endpointach pomocniczych.
 - Nie generuj fikcyjnych danych produkcyjnych ani nie commituj plików `.env` z sekretami.
+- Pytaj przed dodaniem nowych zależności zewnętrznych.

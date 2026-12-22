@@ -28,6 +28,7 @@ services:
     environment:
       APP_ENV: dev
       DATABASE_URL: postgresql://${POSTGRES_USER:-hostpilot}:${POSTGRES_PASSWORD}@database:5432/${POSTGRES_DB:-hostpilot}?serverVersion=17&charset=utf8
+      MCP_SERVICE_TOKEN: ${HOSTPILOT_API_TOKEN:-}
     volumes:
       - ./backend:/app
     ports:

@@ -1,0 +1,49 @@
+hostpilot-mcp-ops/
+├── .github/
+│   └── workflows/
+│       ├── ci-backend.yml          # PHPUnit/Pest, PHPStan, CS Fixer
+│       ├── ci-mcp.yml              # pytest, ruff/mypy
+│       └── ci-frontend.yml         # vitest, eslint, tsc
+├── backend/                        # PHP 8.x / Symfony
+│   ├── config/
+│   ├── migrations/                 # Migracje PostgreSQL (Doctrine / SQL)
+│   ├── src/
+│   │   ├── Controller/             # Endpointy REST / wewnętrzne dla MCP i panelu
+│   │   ├── Entity/                 # Encje domenowe (User, ClientAccount, HostingService, ...)
+│   │   ├── Enum/                   # Role, statusy usług, poziomy ryzyka akcji
+│   │   ├── Message/                # Zadania asynchroniczne (Messenger: np. backup, audyt)
+│   │   ├── MessageHandler/
+│   │   ├── Repository/
+│   │   ├── Security/               # Voters, uprawnienia na zasobach, walidacja kontekstu
+│   │   └── Service/                # Logika biznesowa + twarda walidacja parametrów
+│   ├── tests/
+│   │   ├── Unit/
+│   │   └── Integration/
+│   ├── compose.yaml / Dockerfile
+│   └── composer.json
+├── mcp-server/                     # Python (serwer MCP)
+│   ├── src/
+│   │   └── hostpilot_mcp/
+│   │       ├── __init__.py
+│   │       ├── server.py           # Rejestracja narzędzi MCP i transport
+│   │       ├── client.py           # Klient HTTP do Symfony API (z tokenem/kontekstem)
+│   │       ├── schemas.py          # Schematy wejścia/wyjścia (Pydantic)
+│   │       └── errors.py           # Spójne mapowanie błędów walidacji i uprawnień
+│   ├── tests/
+│   ├── pyproject.toml
+│   └── Dockerfile
+├── frontend/                       # React + TypeScript + Vite
+│   ├── src/
+│   │   ├── api/
+│   │   ├── components/
+│   │   ├── features/
+│   │   │   ├── services/           # Podgląd domen, SSL, kopii zapasowych
+│   │   │   ├── assistant/          # Czat, podgląd wywołań MCP, zatwierdzanie akcji
+│   │   │   └── audit/              # Logi akcji i decyzji bezpieczeństwa
+│   │   ├── types/
+│   │   └── App.tsx
+│   ├── package.json
+│   └── Dockerfile
+├── docker-compose.yml              # Orkiestracja lokalna (Postgres, pgadmin, Redis/AMQP, backend, mcp, front)
+├── CLAUDE.md                       # Zasady pracy dla agentów AI w tym repozytorium
+└── README.md
